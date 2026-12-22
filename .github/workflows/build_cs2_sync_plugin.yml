@@ -46,7 +46,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout --orphan sync-cs2-binary
-          git rm -r -q --cached .
+          git rm -r -f -q --cached .
           cp "$RUNNER_TEMP/binary/server.dll" ./server.dll
           git add -f server.dll
           git commit -q -m "build: CS2 plugin from $GITHUB_SHA"
