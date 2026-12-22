@@ -195,6 +195,7 @@ del *.pdb</Command>
     <ClInclude Include="ui\playback_controls.h" />
     <ClInclude Include="ui\playback_timeline.h" />
     <ClInclude Include="playback_overlay.h" />
+    <ClInclude Include="playback_sync.h" />
     <ClInclude Include="playback_overlay_state.h" />
     <ClInclude Include="playback_cameras.h" />
     <ClInclude Include="convars.h" />
@@ -256,6 +257,7 @@ del *.pdb</Command>
     <ClCompile Include="playback_seek.cpp" />
     <ClCompile Include="playback_player_lock.cpp" />
     <ClCompile Include="playback_sequence.cpp" />
+    <ClCompile Include="playback_sync.cpp" />
     <ClCompile Include="playback_timeline_file.cpp" />
     <ClCompile Include="playback_cameras.cpp" />
     <ClCompile Include="convars.cpp" />

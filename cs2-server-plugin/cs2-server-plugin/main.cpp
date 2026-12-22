@@ -18,6 +18,7 @@
 #include "overlay_positions.h"
 #include "playback_cameras.h"
 #include "playback_overlay.h"
+#include "playback_sync.h"
 #include "player_controllers.h"
 #include "player_names.h"
 #include "player_voices.h"
@@ -250,6 +251,7 @@ void NewFrameStageNotify(void* thisptr, ClientFrameStage_t stage) {
         ResetReplacedPlayerNames();
         ResetPlaybackSpectatedPlayer();
         ResetPlaybackPlayerLock();
+        ResetPlaybackSync();
         ClearPlaybackLoop();
         ClearPlaybackSequenceStart();
     }
@@ -265,6 +267,7 @@ void NewFrameStageNotify(void* thisptr, ClientFrameStage_t stage) {
     UpdatePlayerVoicesState();
     UpdatePlaybackSpectatedPlayer();
     UpdatePlaybackPlayerLock(newTick);
+    UpdatePlaybackSync(playbackState);
 
     ProcessSequences(engine, newTick);
 
@@ -298,6 +301,8 @@ static void HandleWebSocketMessage(const std::string& message) {
 
             string cmd = "playdemo \"" + demoPath + "\"";
             QueueEngineCommand(cmd);
+        } else if (msg["name"] == "sync-playback") {
+            HandlePlaybackSyncMessage(msg.contains("payload") ? msg["payload"] : json());
         } else if (msg["name"] == "capture-player-view") {
             Log("Capturing player view");
             QueueEngineCommand("getposcopy");

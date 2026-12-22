@@ -55,6 +55,7 @@ SRC_FILES = main.cpp \
 			playback_seek.cpp \
 			playback_player_lock.cpp \
 			playback_sequence.cpp \
+			playback_sync.cpp \
 			playback_timeline_file.cpp \
 			playback_cameras.cpp \
 			convars.cpp \

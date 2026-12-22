@@ -1,0 +1,38 @@
+name: Build CS2 plugin (Windows)
+
+on:
+  push:
+    branches: [sync-cs2-build]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Fetch the plugin dependencies
+        shell: bash
+        run: |
+          for name in easywsclient s2sdk json imgui; do
+            git submodule update --init --depth 1 "cs2-server-plugin/cs2-server-plugin/deps/$name"
+          done
+
+      - name: Add MSBuild to PATH
+        uses: microsoft/setup-msbuild@30375c66a4eea26614e0d39710365f22f8b0af57 # v3.0.0
+
+      - name: Build CS2 binary
+        run: |
+          cd cs2-server-plugin
+          msbuild /p:Configuration=Release /p:Platform=x64 cs2-server-plugin.sln
+
+      - name: Upload CS2 binary
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: cs2-windows
+          path: static/cs2/server.dll

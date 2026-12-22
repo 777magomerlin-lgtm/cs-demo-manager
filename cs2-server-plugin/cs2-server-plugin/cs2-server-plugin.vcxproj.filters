@@ -54,6 +54,9 @@
     <ClInclude Include="playback_overlay.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="playback_sync.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="playback_overlay_state.h">
       <Filter>Header Files</Filter>
     </ClInclude>
@@ -216,6 +219,9 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="playback_sequence.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="playback_sync.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="playback_timeline_file.cpp">
