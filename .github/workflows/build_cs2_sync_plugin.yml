@@ -5,8 +5,9 @@ on:
     branches: [sync-cs2-build]
   workflow_dispatch:
 
+# Write access is only used to push the binary to the branch sync-cs2-binary of this fork.
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build-windows:
@@ -36,3 +37,17 @@ jobs:
         with:
           name: cs2-windows
           path: static/cs2/server.dll
+
+      - name: Push CS2 binary to its own branch
+        shell: bash
+        run: |
+          sha256sum static/cs2/server.dll
+          mkdir "$RUNNER_TEMP/binary" && cp static/cs2/server.dll "$RUNNER_TEMP/binary/"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan sync-cs2-binary
+          git rm -r -q --cached .
+          cp "$RUNNER_TEMP/binary/server.dll" ./server.dll
+          git add -f server.dll
+          git commit -q -m "build: CS2 plugin from $GITHUB_SHA"
+          git push -f origin sync-cs2-binary
